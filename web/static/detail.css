@@ -1,1 +1,1 @@
-/* 01 화면 스타일 */
+body{background:#0b1831;color:white;font:18px/1.6 sans-serif}main{max-width:780px;margin:6vh auto;padding:1rem}header{color:#59ddcb;font-weight:bold}section{background:#172d50;margin:20px 0;padding:16px 28px;border-radius:12px}button,input{padding:9px 20px;border:0;border-radius:6px}button{background:#2754ce;color:white;cursor:pointer}

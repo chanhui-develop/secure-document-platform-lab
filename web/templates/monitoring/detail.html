@@ -1,1 +1,10 @@
-<h1>화면 준비 중</h1>
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>사건 {{ event.event_id }}</title>
+<link rel="stylesheet" href="/static/detail.css">
+<main><header>SD-S04　 /　 보안 관제　 ·　 읽기 전용</header>
+<h1>경보 상세와 AI 분석</h1>
+<form method="get"><strong>사건 {{ event.event_id }}</strong>　<button>조회</button></form>
+<section><h2>{{ event.alias }}　 ·　 {% if event.event_type == 'MASS_DOWNLOAD' %}대량 다운로드{% else %}{{ event.event_type }}{% endif %}</h2>
+<p>{{ event.created_at|date:"Y-m-d H:i" }} KST　 /　위험도 {% if event.risk_level == 'HIGH' %}높음{% else %}{{ event.risk_level }}{% endif %}</p>
+<p>탐지 당시 대응　{% if event.response_status == 'TEMP_BLOCKED' %}임시 제한 · {{ event.restricted_until|date:"H:i" }}까지{% else %}{{ event.response_status }}{% endif %}</p></section>
+<section><header>AI 분석 근거 · 모의 데이터</header><p>{{ event.ai_summary|default:"분석 대기" }}</p></section>
+<form method="post" action="/logout/">{% csrf_token %}<button>로그아웃</button></form></main></html>
